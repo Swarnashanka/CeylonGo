@@ -158,7 +158,7 @@ Key variables:
 | `JWT_SECRET` | dev placeholder | **must** be set in `prod` |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | — | bootstrap administrator |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | allowed browser origins |
-| `WHATSAPP_NUMBER` | `+94771234567` | public WhatsApp contact |
+| `WHATSAPP_NUMBER` | `+94778441956` | public WhatsApp contact |
 | `PAYHERE_MODE` | `SIMULATED` | `SIMULATED` \| `SANDBOX` \| `LIVE` |
 | `PAYHERE_MERCHANT_ID` / `PAYHERE_MERCHANT_SECRET` | — | PayHere credentials |
 | `PAYHERE_ENABLE_LIVE_PAYMENTS` | `false` | second switch required for `LIVE` |

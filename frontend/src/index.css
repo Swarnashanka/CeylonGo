@@ -12,11 +12,16 @@
     @apply text-slate-800;
   }
 
+  /* Headings keep the display face but take their colour from the surface
+     they sit on. Forcing text-slate-900 here made every heading on a dark
+     or coloured band (the hero, the testimonial band, the CTA) render
+     near-invisible, because an element-level rule beats the section's
+     `text-white` inheritance. */
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display tracking-tight text-slate-900;
+    @apply font-display tracking-tight;
   }
 
   ::selection {

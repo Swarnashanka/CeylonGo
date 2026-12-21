@@ -24,7 +24,7 @@ export function WhatsAppFab() {
 
   const href = whatsappLink(
     number,
-    'Hello CeylonGo! I would like to ask about a tour in Sri Lanka.',
+    'Hello Kandy Lanka! I would like to ask about a tour in Sri Lanka.',
   );
 
   if (!href) return null;

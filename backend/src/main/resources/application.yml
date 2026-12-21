@@ -84,9 +84,9 @@ ceylongo:
   admin:
     email: ${ADMIN_EMAIL:}
     password: ${ADMIN_PASSWORD:}
-    full-name: ${ADMIN_NAME:CeylonGo Administrator}
+    full-name: ${ADMIN_NAME:Kandy Lanka Administrator}
   whatsapp:
-    number: ${WHATSAPP_NUMBER:+94771234567}
+    number: ${WHATSAPP_NUMBER:+94778441956}
   booking:
     deposit-default-percent: ${DEPOSIT_DEFAULT_PERCENT:20}
     payment-link-ttl-minutes: ${PAYMENT_LINK_TTL_MINUTES:30}

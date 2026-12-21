@@ -17,7 +17,7 @@ const backgrounds: Record<TourCategory, string> = {
   WILDLIFE: 'from-brand-300 via-brand-600 to-brand-900',
   ADVENTURE: 'from-slate-300 via-slate-500 to-slate-800',
   HILL_COUNTRY: 'from-emerald-300 via-emerald-500 to-emerald-800',
-  MIXED: 'from-brand-300 via-ocean-400 to-sand-400',
+  MIXED: 'from-sand-300 via-brand-400 to-brand-600',
 };
 
 const icons: Record<TourCategory, LucideIcon> = {

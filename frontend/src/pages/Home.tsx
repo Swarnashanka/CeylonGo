@@ -125,16 +125,16 @@ export function Home() {
   return (
     <div>
       {/* ------------------------------------------------------------ hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-ocean-900 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-950 via-brand-800 to-brand-700 text-white">
         <div className="surface-grid absolute inset-0 opacity-30" aria-hidden />
         <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-400/20 blur-3xl" aria-hidden />
-        <div className="absolute -bottom-32 left-1/4 h-96 w-96 rounded-full bg-ocean-400/15 blur-3xl" aria-hidden />
+        <div className="absolute -bottom-32 left-1/4 h-96 w-96 rounded-full bg-sand-400/10 blur-3xl" aria-hidden />
 
         <div className="container-page relative grid items-center gap-10 py-16 lg:grid-cols-2 lg:py-24">
           <div className="animate-fade-up">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold ring-1 ring-inset ring-white/20">
               <Sparkles className="h-3.5 w-3.5 text-sand-300" aria-hidden />
-              Licensed local guide · Colombo, Sri Lanka
+              Licensed local guide · Kurunegala, Sri Lanka
             </span>
 
             <h1 className="mt-5 text-balance text-4xl font-extrabold leading-[1.08] sm:text-5xl lg:text-6xl">
@@ -190,7 +190,7 @@ export function Home() {
                   }`}
                 >
                   <div
-                    className="h-40 w-full bg-gradient-to-br from-brand-400 to-ocean-600"
+                    className="h-40 w-full bg-gradient-to-br from-brand-400 to-sand-500"
                     style={
                       tour.imageUrl
                         ? { backgroundImage: `url(${tour.imageUrl})`, backgroundSize: 'cover', backgroundPosition: 'center' }
@@ -288,7 +288,7 @@ export function Home() {
         <div className="container-page">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-extrabold sm:text-4xl">Loved by travellers</h2>
-            <p className="mt-3 text-brand-200">Real words from guests who booked through CeylonGo.</p>
+            <p className="mt-3 text-brand-200">Real words from guests who booked with Kandy Lanka.</p>
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -316,7 +316,7 @@ export function Home() {
 
       {/* ------------------------------------------------------------ CTA */}
       <section className="container-page py-16">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-700 to-ocean-800 px-6 py-12 text-center text-white sm:px-12">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-700 via-brand-800 to-brand-950 px-6 py-12 text-center text-white sm:px-12">
           <div className="surface-grid absolute inset-0 opacity-25" aria-hidden />
           <div className="relative">
             <h2 className="text-3xl font-extrabold sm:text-4xl">Ready when you are</h2>

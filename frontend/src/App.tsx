@@ -56,7 +56,7 @@ export default function App() {
       <main className="flex-1">
         {status === 'loading' ? (
           <div className="flex min-h-[60vh] items-center justify-center text-sm text-slate-500">
-            Loading CeylonGo…
+            Loading Kandy Lanka…
           </div>
         ) : (
           <Routes>

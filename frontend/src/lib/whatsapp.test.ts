@@ -15,12 +15,12 @@ describe('whatsappLink', () => {
 });
 
 describe('tourEnquiryLink', () => {
-  it('names the tour and links back to the site', () => {
-    const link = tourEnquiryLink('+94771234567', 'Yala Safari', 'yala-safari');
+  it('names the tour so the guide knows which page the guest saw', () => {
+    const link = tourEnquiryLink('+94771234567', 'Yala Safari');
     expect(link).not.toBeNull();
     const message = decodeURIComponent(link!.split('?text=')[1]);
     expect(message).toContain('"Yala Safari"');
-    expect(message).toContain('ceylongo.lk/tours/yala-safari');
+    expect(message).toContain('availability');
   });
 });
 
@@ -29,6 +29,6 @@ describe('bookingEnquiryLink', () => {
     const link = bookingEnquiryLink('+94771234567', 'BK-1234ABCD');
     const message = decodeURIComponent(link!.split('?text=')[1]);
     expect(message).toContain('BK-1234ABCD');
-    expect(message).toContain('CeylonGo');
+    expect(message).toContain('Kandy Lanka');
   });
 });

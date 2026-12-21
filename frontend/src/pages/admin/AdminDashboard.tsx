@@ -49,7 +49,7 @@ export function AdminDashboard() {
         <div>
           <h1 className="text-2xl font-extrabold sm:text-3xl">Dashboard</h1>
           <p className="mt-1 text-sm text-slate-500">
-            Live figures from the CeylonGo booking platform.
+            Live figures from the Kandy Lanka booking platform.
           </p>
         </div>
         <Link to="/admin/tours" className="btn-primary">

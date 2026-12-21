@@ -145,7 +145,7 @@ export function TourDetail() {
     draft.paymentPlan === 'FULL'
       ? estimatedTotal
       : Math.ceil((estimatedTotal * tour.depositPercent) / 100);
-  const whatsapp = tourEnquiryLink(config?.whatsappNumber, tour.title, tour.slug);
+  const whatsapp = tourEnquiryLink(config?.whatsappNumber, tour.title);
   const minDate = today();
 
   return (

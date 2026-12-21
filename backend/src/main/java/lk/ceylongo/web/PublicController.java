@@ -31,11 +31,11 @@ public class PublicController {
         String rawNumber = appProperties.getWhatsapp().getNumber();
         return new SiteConfigResponse(
                 rawNumber,
-                whatsappLink(rawNumber, "Hello CeylonGo, I would like to ask about a tour."),
+                whatsappLink(rawNumber, "Hello Kandy Lanka, I would like to ask about a tour."),
                 appProperties.getPayhere().getMode().toUpperCase(),
                 "LKR",
                 appProperties.getBooking().getDepositDefaultPercent(),
-                "hello@ceylongo.lk");
+                "kandylankalkinfo@gmail.com");
     }
 
     private String whatsappLink(String number, String message) {

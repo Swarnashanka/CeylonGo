@@ -4,18 +4,21 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Kandy Lanka crimson. 600 is sampled straight from the client's logo
+        // artwork (#B00404); the rest of the ramp is built around it so buttons,
+        // badges and gradients all agree with the mark.
         brand: {
-          50: '#eefbf6',
-          100: '#d6f5e9',
-          200: '#b0ead6',
-          300: '#7bd9bd',
-          400: '#43bf9d',
-          500: '#1da383',
-          600: '#11836b',
-          700: '#0f6958',
-          800: '#105447',
-          900: '#10453c',
-          950: '#05271f'
+          50: '#fef2f2',
+          100: '#fde0e0',
+          200: '#fac3c3',
+          300: '#f59a9a',
+          400: '#ed6363',
+          500: '#d92a2a',
+          600: '#b00404',
+          700: '#950404',
+          800: '#7a0505',
+          900: '#610505',
+          950: '#3a0303'
         },
         sand: {
           50: '#fdf9f1',

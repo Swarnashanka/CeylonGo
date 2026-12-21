@@ -57,7 +57,7 @@ public class AppProperties {
     public static class Admin {
         private String email = "";
         private String password = "";
-        private String fullName = "CeylonGo Administrator";
+        private String fullName = "Kandy Lanka Administrator";
     }
 
     @Getter

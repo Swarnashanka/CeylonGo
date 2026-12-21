@@ -47,7 +47,7 @@ export function Register() {
         phone: form.phone.trim() || undefined,
         country: form.country.trim() || undefined,
       });
-      push('success', `Welcome to CeylonGo, ${user.fullName.split(' ')[0]}!`);
+      push('success', `Welcome to Kandy Lanka, ${user.fullName.split(' ')[0]}!`);
       navigate(from, { replace: true });
     } catch (error) {
       setErrors(fieldErrors(error));
