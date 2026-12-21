@@ -33,11 +33,9 @@ public class SimulatedPaymentGateway implements PaymentGateway {
 
     @Override
     public String buildPaymentLink(Payment payment, Booking booking, UserAccount payer) {
-        String baseUrl = trimTrailingSlash(properties.getBaseUrl());
-        return baseUrl + "/pay/" + payment.getReference();
-    }
-
-    private String trimTrailingSlash(String value) {
-        return value.endsWith("/") ? value.substring(0, value.length() - 1) : value;
+        // Relative on purpose: the same link must work when the site is opened
+        // from localhost, a LAN address or a public tunnel. Absolute PayHere
+        // checkout URLs (sandbox/live) are returned untouched by their gateway.
+        return "/pay/" + payment.getReference();
     }
 }

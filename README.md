@@ -14,6 +14,18 @@ WhatsApp integration and a secure administrator dashboard.
 > ⚠️ **Real payments are disabled on purpose.** The platform only moves real money after
 > merchant onboarding, provider approval and a security review — see [`docs/PAYMENTS.md`](docs/PAYMENTS.md).
 
+### Show it to someone in one command
+
+```powershell
+.\demo.ps1
+```
+
+Builds the frontend, starts the API with seeded demo bookings and payments, and serves
+everything on **one port** — `http://localhost:3000`. The same server is reachable on your
+LAN (`http://192.168.8.148:3000`) and through a public tunnel, so a client can open it from
+anywhere. Accounts, the talk track and the firewall/tunnel setup are in
+[`docs/DEMO.md`](docs/DEMO.md).
+
 ---
 
 ## 1. Prerequisites (Windows)
@@ -110,20 +122,23 @@ CeylonGo/
 │       │   │   └── payhere/        Gateway abstraction + notification verifier
 │       │   ├── web/                REST controllers
 │       │   ├── error/              Global error handling
-│       │   └── bootstrap/          Admin account bootstrap
+│       │   └── bootstrap/          Admin account + demo data bootstrap
 │       ├── main/resources/
 │       │   ├── application.yml             env-driven config
 │       │   ├── application-local.yml       H2 dev profile
 │       │   └── db/migration/               Flyway V1 schema, V2 seed data
 │       └── test/java/                       48 tests
-└── frontend/                       Vite + React SPA
-    ├── index.html
-    ├── public/images/tours/        tour artwork
-    └── src/
-        ├── components/             reusable UI (cards, modals, badges, nav)
-        ├── context/                Auth, Currency, Toast providers
-        ├── lib/                    api client, types, formatting, WhatsApp
-        └── pages/                  Home, Tours, Checkout, account, admin/
+├── frontend/                       Vite + React SPA
+│   ├── index.html
+│   ├── public/images/tours/        tour artwork
+│   └── src/
+│       ├── components/             reusable UI (cards, modals, badges, nav)
+│       ├── context/                Auth, Currency, Toast providers
+│       ├── lib/                    api client, types, formatting, WhatsApp
+│       └── pages/                  Home, Tours, Checkout, account, admin/
+├── server/serve.mjs                single-origin demo/production web server
+├── demo.ps1                        one-command demo launcher
+└── docs/                           architecture, payments, security, demo
 ```
 
 ---
@@ -214,6 +229,7 @@ npm run test:watch  # watch mode
 * [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — layers, data model, request flows
 * [`docs/PAYMENTS.md`](docs/PAYMENTS.md) — PayHere integration, idempotency, going live
 * [`docs/SECURITY.md`](docs/SECURITY.md) — authentication, authorization, secure coding notes
+* [`docs/DEMO.md`](docs/DEMO.md) — running the demo, sample accounts, LAN and public access
 
 ---
 

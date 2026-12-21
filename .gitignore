@@ -38,3 +38,6 @@ frontend/.env
 *.log
 logs/
 tmp/
+
+# ---- Local tooling (downloaded, see docs/DEMO.md) ----
+tools/

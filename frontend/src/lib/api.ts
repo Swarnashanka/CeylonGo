@@ -1,9 +1,12 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios';
 import type { ApiErrorBody } from './types';
 
-export const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080'
-).replace(/\/$/, '');
+/**
+ * Empty by default: the app calls its own origin (`/api`), which Vite proxies
+ * in development and the production server proxies in deployment. Set
+ * `VITE_API_BASE_URL` to a full URL only when the API is served elsewhere.
+ */
+export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '');
 
 type RetryableConfig = InternalAxiosRequestConfig & { _retried?: boolean };
 

@@ -24,6 +24,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.util.Map;
 
@@ -78,6 +79,11 @@ public class PaymentController {
     @GetMapping("/{reference}/qr")
     public ResponseEntity<byte[]> qr(@PathVariable String reference) {
         String link = paymentService.paymentLink(reference);
+        // A QR payload must be absolute, so resolve the relative simulated
+        // checkout link against the origin the visitor is actually using.
+        if (link.startsWith("/")) {
+            link = ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString() + link;
+        }
         byte[] png = qrCodeService.paymentQrPng(link);
         return ResponseEntity.ok()
                 .contentType(MediaType.IMAGE_PNG)

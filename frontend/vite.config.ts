@@ -8,6 +8,15 @@ export default defineConfig({
   server: {
     port: 5173,
     host: true,
+    // Same-origin in development: the browser calls /api on this server and
+    // Vite forwards it to Spring Boot, so no CORS is involved and the refresh
+    // cookie behaves exactly as it will behind the production server.
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8080',
+        changeOrigin: true,
+      },
+    },
   },
   preview: {
     port: 4173,

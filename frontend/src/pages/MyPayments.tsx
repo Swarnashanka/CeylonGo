@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Copy, ExternalLink, QrCode, Wallet } from 'lucide-react';
-import api, { API_BASE_URL, errorMessage, getAccessToken } from '../lib/api';
+import api, { errorMessage, getAccessToken } from '../lib/api';
 import type { PageResponse, Payment } from '../lib/types';
 import { formatDateTime } from '../lib/format';
 import { useCurrency } from '../context/CurrencyContext';
@@ -237,7 +237,7 @@ export function MyPayments() {
             <p className="py-6 text-sm text-rose-600">QR code unavailable.</p>
           )}
           <p className="text-xs text-slate-400">
-            Payment page hosted by PayHere · {API_BASE_URL.replace('https://', '')}
+            Payment page hosted by PayHere · {window.location.host}
           </p>
         </div>
       </Modal>
