@@ -13,7 +13,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import api from '../lib/api';
-import type { SiteConfig, TourSummary } from '../lib/types';
+import type { PageResponse, SiteConfig, TourSummary } from '../lib/types';
 import { useCurrency } from '../context/CurrencyContext';
 import { TourCard } from '../components/TourCard';
 import { PageLoader } from '../components/Spinner';
@@ -92,6 +92,7 @@ const testimonials = [
 export function Home() {
   const { format } = useCurrency();
   const [tours, setTours] = useState<TourSummary[]>([]);
+  const [tourTotal, setTourTotal] = useState<number | null>(null);
   const [featured, setFeatured] = useState<TourSummary[]>([]);
   const [config, setConfig] = useState<SiteConfig | null>(null);
   const [loading, setLoading] = useState(true);
@@ -99,13 +100,14 @@ export function Home() {
   useEffect(() => {
     let active = true;
     Promise.all([
-      api.get<{ content: TourSummary[] }>('/tours', { params: { size: 6 } }),
+      api.get<PageResponse<TourSummary>>('/tours', { params: { size: 6 } }),
       api.get<TourSummary[]>('/tours/featured'),
       api.get<SiteConfig>('/site/config').catch(() => null),
     ])
       .then(([list, feat, site]) => {
         if (!active) return;
         setTours(list.data.content ?? []);
+        setTourTotal(list.data.totalElements ?? null);
         setFeatured(feat.data ?? []);
         setConfig(site?.data ?? null);
       })
@@ -161,7 +163,10 @@ export function Home() {
             <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/15 pt-6">
               <div>
                 <dt className="text-xs uppercase tracking-wide text-brand-200">Tours</dt>
-                <dd className="text-2xl font-extrabold">{tours.length || '8'}+</dd>
+                <dd className="text-2xl font-extrabold">
+                  {/* The real catalogue size, not the page size (6) this list is capped at. */}
+                  {tourTotal === null ? '—' : `${tourTotal}+`}
+                </dd>
               </div>
               <div>
                 <dt className="text-xs uppercase tracking-wide text-brand-200">Guests hosted</dt>
@@ -174,7 +179,7 @@ export function Home() {
             </dl>
           </div>
 
-          <div className="relative hidden lg:block">
+          <div className="hidden lg:block">
             <div className="grid grid-cols-2 gap-4">
               {heroTours.slice(0, 2).map((tour, index) => (
                 <Link
@@ -201,16 +206,6 @@ export function Home() {
                   </div>
                 </Link>
               ))}
-            </div>
-
-            <div className="card absolute -bottom-6 left-1/2 flex w-64 -translate-x-1/2 items-center gap-3 p-4 text-slate-800">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-brand-600">
-                <ShieldCheck className="h-5 w-5" aria-hidden />
-              </span>
-              <div>
-                <p className="text-xs font-semibold text-slate-500">Payment status</p>
-                <p className="text-sm font-bold text-brand-700">Verified server-side ✓</p>
-              </div>
             </div>
           </div>
         </div>
