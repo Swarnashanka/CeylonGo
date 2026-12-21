@@ -9,7 +9,7 @@ WhatsApp integration and a secure administrator dashboard.
 | Frontend | React 18 · TypeScript · Vite · Tailwind CSS 3 · axios · lucide-react |
 | Backend | Java 17 · Spring Boot 3.5 · Spring Security (JWT) · Flyway · PostgreSQL |
 | Payments | PayHere integration layer — **runs in `SIMULATED` mode by default** |
-| Tests | 48 automated tests (unit + MockMvc integration) |
+| Tests | 48 backend tests (unit + MockMvc) · 40 frontend tests (Vitest) |
 
 > ⚠️ **Real payments are disabled on purpose.** The platform only moves real money after
 > merchant onboarding, provider approval and a security review — see [`docs/PAYMENTS.md`](docs/PAYMENTS.md).
@@ -176,9 +176,17 @@ VITE_API_BASE_URL=http://localhost:8080
 ## 6. Testing
 
 ```powershell
+# backend — 48 tests
 cd backend
 mvn test
+
+# frontend — 40 tests (Vitest + Testing Library)
+cd ..\frontend
+npm test            # single run
+npm run test:watch  # watch mode
 ```
+
+### Backend suites
 
 | Suite | Covers |
 | --- | --- |
@@ -187,6 +195,17 @@ mvn test
 | `BookingServiceTest` | deposit maths (rounds up), capacity, date and status rules |
 | `AuthSecurityIntegrationTest` | register/login/refresh rotation, role guards, cookies |
 | `PaymentFlowIntegrationTest` | book → intent → pay → `CONFIRMED`, replay protection, QR, IDOR |
+
+### Frontend suites
+
+| Suite | Covers |
+| --- | --- |
+| `format.test` | dates, durations, currency conversion, initials, class merging |
+| `whatsapp.test` | deep links, number normalisation, message encoding |
+| `api.test` | error extraction, field errors, 401 detection |
+| `Badge.test` | booking/payment/category badge rendering |
+| `ProtectedRoute.test` | anonymous, non-admin and admin routing decisions |
+| `Tours.test` | list rendering, filter query params, client-side length filter, API failure |
 
 ---
 
@@ -208,7 +227,7 @@ mvn test
 * [x] Multi-currency display (10 currencies, LKR settlement)
 * [ ] PayHere sandbox verification, then production onboarding
 * [ ] Email confirmations and receipt delivery
-* [ ] Automated frontend tests
+* [x] Automated frontend tests (40 Vitest tests)
 
 ---
 
