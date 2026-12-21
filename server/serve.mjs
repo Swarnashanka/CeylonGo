@@ -93,6 +93,12 @@ function readBody(req) {
   });
 }
 
+/** First value of a header that Node may give us as a string or a list. */
+function firstHeader(value) {
+  if (value === undefined || value === null || value === '') return null;
+  return Array.isArray(value) ? (value[0] ?? null) : value;
+}
+
 function sendJson(res, status, payload) {
   const body = Buffer.from(JSON.stringify(payload));
   res.writeHead(status, {
@@ -114,6 +120,21 @@ async function proxy(req, res, url) {
   // Identity encoding keeps the passthrough byte-exact and header-safe.
   headers['accept-encoding'] = 'identity';
   headers['host'] = new URL(API_TARGET).host;
+
+  // The browser sends `Origin: http://localhost:3000` while we connect to the
+  // API on :8080, so Spring reads every POST as a cross-origin request, fails
+  // to find the origin in CORS_ALLOWED_ORIGINS and answers 403
+  // "Invalid CORS request" - which is why sign-in never worked behind this
+  // server. Declaring the visitor's real origin lets Spring see the request as
+  // same-origin, and makes absolute URLs (payment links, QR payloads) resolve
+  // to the host the visitor actually opened instead of localhost:8080.
+  const visitorHost = firstHeader(req.headers['x-forwarded-host']) ?? firstHeader(req.headers.host);
+  const visitorProto =
+    firstHeader(req.headers['x-forwarded-proto']) ?? (req.socket.encrypted ? 'https' : 'http');
+  if (visitorHost) {
+    headers['x-forwarded-host'] = visitorHost;
+    headers['x-forwarded-proto'] = visitorProto;
+  }
 
   let body;
   if (req.method !== 'GET' && req.method !== 'HEAD') {
