@@ -19,7 +19,7 @@ export function tourEnquiryLink(
   tourTitle: string,
   tourSlug: string,
 ): string | null {
-  const message = `Hi! I'm interested in the "${tourTitle}" tour (touristpay.lk/tours/${tourSlug}). Could you share availability and details?`;
+  const message = `Hi! I'm interested in the "${tourTitle}" tour (ceylongo.lk/tours/${tourSlug}). Could you share availability and details?`;
   return whatsappLink(number, message);
 }
 
@@ -28,6 +28,6 @@ export function bookingEnquiryLink(
   number: string | undefined,
   bookingReference: string,
 ): string | null {
-  const message = `Hi! I have a booking ${bookingReference} on TouristPay and would like to ask a question.`;
+  const message = `Hi! I have a booking ${bookingReference} on CeylonGo and would like to ask a question.`;
   return whatsappLink(number, message);
 }

@@ -89,7 +89,7 @@ export function Login() {
           </form>
 
           <p className="mt-5 text-center text-sm text-slate-500">
-            New to TouristPay?{' '}
+            New to CeylonGo?{' '}
             <Link to="/register" className="font-semibold text-brand-700 hover:underline">
               Create an account
             </Link>

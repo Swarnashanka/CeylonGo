@@ -99,7 +99,7 @@ export function Home() {
   useEffect(() => {
     let active = true;
     Promise.all([
-      api.get<{ content: TourSummary[] }>('/tours', { params: { size: 6, sort: 'rating,desc' } }),
+      api.get<{ content: TourSummary[] }>('/tours', { params: { size: 6 } }),
       api.get<TourSummary[]>('/tours/featured'),
       api.get<SiteConfig>('/site/config').catch(() => null),
     ])
@@ -293,7 +293,7 @@ export function Home() {
         <div className="container-page">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-extrabold sm:text-4xl">Loved by travellers</h2>
-            <p className="mt-3 text-brand-200">Real words from guests who booked through TouristPay.</p>
+            <p className="mt-3 text-brand-200">Real words from guests who booked through CeylonGo.</p>
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-3">

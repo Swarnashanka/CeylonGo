@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { cn } from '../lib/format';
 
 /**
- * TouristPay brand mark: a location pin with a wave, symbolising travel
+ * CeylonGo brand mark: a location pin with a wave, symbolising travel
  * across the island.
  */
 export function Logo({
@@ -40,7 +40,7 @@ export function Logo({
             light ? 'text-white' : 'text-slate-900',
           )}
         >
-          Tourist<span className={light ? 'text-brand-300' : 'text-brand-600'}>Pay</span>
+          Ceylon<span className={light ? 'text-brand-300' : 'text-brand-600'}>Go</span>
         </span>
       )}
     </span>
@@ -49,7 +49,7 @@ export function Logo({
 
 export function LogoLink({ light = false }: { light?: boolean }) {
   return (
-    <Link to="/" aria-label="TouristPay home" className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+    <Link to="/" aria-label="CeylonGo home" className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
       <Logo light={light} />
     </Link>
   );

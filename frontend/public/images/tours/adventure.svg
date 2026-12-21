@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Mountain adventure">
+  <defs>
+    <linearGradient id="peak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9fb6cd"/>
+      <stop offset="55%" stop-color="#5d7b96"/>
+      <stop offset="100%" stop-color="#2f4459"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#peak)"/>
+  <circle cx="620" cy="118" r="52" fill="#ffe9c2" opacity="0.9"/>
+  <path d="M0 340 L200 120 L360 340 Z" fill="#41576d"/>
+  <path d="M200 120 L266 196 L232 210 L196 186 L164 206 L134 188 Z" fill="#f2f7fb"/>
+  <path d="M240 340 L470 80 L720 340 Z" fill="#33465a"/>
+  <path d="M470 80 L546 172 L506 188 L470 158 L432 184 L398 166 Z" fill="#ffffff"/>
+  <path d="M540 340 L700 190 L800 300 V340 Z" fill="#41576d"/>
+  <path d="M0 340 Q220 318 460 344 T800 334 V500 H0 Z" fill="#26384a"/>
+  <g stroke="#ffd166" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="16 14">
+    <path d="M80 470 Q260 402 430 440 T760 400"/>
+  </g>
+  <g fill="#ffd166">
+    <circle cx="430" cy="440" r="10"/>
+  </g>
+  <g fill="#e8eef4">
+    <path d="M404 434 c10 -26 30 -34 52 -26 -18 4 -34 14 -44 32 Z"/>
+    <path d="M470 424 c22 -14 44 -10 60 8 -20 -6 -40 -4 -56 6 Z"/>
+  </g>
+  <g fill="#1d2a38">
+    <circle cx="436" cy="410" r="9"/>
+    <path d="M436 420 c12 0 20 10 20 24 l-8 4 c-2 -12 -8 -18 -16 -18 Z"/>
+  </g>
+</svg>

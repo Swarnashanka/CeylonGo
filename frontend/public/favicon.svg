@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="CeylonGo">
+  <rect width="64" height="64" rx="14" fill="#0f6958"/>
+  <path d="M32 12c-9.4 0-17 7.4-17 16.6C15 39.6 32 54 32 54s17-14.4 17-25.4C49 19.4 41.4 12 32 12Z" fill="#ffffff"/>
+  <path d="M22 31c4-4 8 4 12 0s8 4 12 0" stroke="#0f6958" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  <circle cx="32" cy="24" r="4.4" fill="#0f6958"/>
+</svg>

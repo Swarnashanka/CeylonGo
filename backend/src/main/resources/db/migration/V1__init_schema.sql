@@ -1,5 +1,5 @@
 -- ===========================================================================
--- TouristPay - initial schema
+-- CeylonGo - initial schema
 -- Compatible with PostgreSQL 14+ and H2 (PostgreSQL mode) for local/tests.
 -- ===========================================================================
 

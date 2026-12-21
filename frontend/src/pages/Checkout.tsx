@@ -405,7 +405,7 @@ export function Checkout() {
 
               <div className="mt-5 flex items-center gap-2 border-t border-slate-100 pt-4 text-xs text-slate-400">
                 <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                Card details are entered on PayHere's page and never reach TouristPay servers.
+                Card details are entered on PayHere's page and never reach CeylonGo servers.
               </div>
             </section>
 
@@ -456,7 +456,7 @@ export function Checkout() {
       </main>
 
       <footer className="mx-auto max-w-3xl px-4 pb-10 text-center text-xs text-slate-400">
-        TouristPay · Payments processed by PayHere · This page reflects server-verified
+        CeylonGo · Payments processed by PayHere · This page reflects server-verified
         payment status only.
       </footer>
     </div>

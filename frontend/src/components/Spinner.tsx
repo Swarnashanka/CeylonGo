@@ -1,5 +1,5 @@
 import { Loader2 } from 'lucide-react';
-import { cn } from '../../lib/format';
+import { cn } from '../lib/format';
 
 export function Spinner({ className, label = 'Loading' }: { className?: string; label?: string }) {
   return (

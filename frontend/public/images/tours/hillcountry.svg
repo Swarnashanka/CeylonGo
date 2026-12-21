@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Misty hill country tea trails">
+  <defs>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dff5e6"/>
+      <stop offset="55%" stop-color="#9fd9b6"/>
+      <stop offset="100%" stop-color="#54b184"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#mist)"/>
+  <circle cx="200" cy="130" r="60" fill="#ffffff" opacity="0.75"/>
+  <path d="M0 300 L160 168 L300 300 Z" fill="#2f7f5f" opacity="0.55"/>
+  <path d="M180 320 L380 130 L580 320 Z" fill="#276b52" opacity="0.7"/>
+  <path d="M470 310 L640 190 L800 310 Z" fill="#2f7f5f" opacity="0.6"/>
+  <rect x="0" y="300" width="800" height="40" fill="#ffffff" opacity="0.45"/>
+  <path d="M0 340 Q200 316 420 342 T800 332 V500 H0 Z" fill="#3f9a6d"/>
+  <g stroke="#2c7d55" stroke-width="6" fill="none" opacity="0.85">
+    <path d="M0 384 Q200 362 420 388 T800 378"/>
+    <path d="M0 424 Q200 402 420 428 T800 418"/>
+    <path d="M0 464 Q200 442 420 468 T800 458"/>
+  </g>
+  <g fill="#1f6247">
+    <path d="M600 400 c0 -46 20 -74 54 -74 s54 28 54 74 v100 h-108 Z"/>
+    <path d="M596 366 h116 l-20 -26 h-76 Z"/>
+  </g>
+  <g fill="#17523b">
+    <rect x="120" y="392" width="16" height="70"/>
+    <ellipse cx="128" cy="384" rx="46" ry="30"/>
+  </g>
+</svg>

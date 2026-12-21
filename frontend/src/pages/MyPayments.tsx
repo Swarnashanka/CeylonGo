@@ -81,7 +81,7 @@ export function MyPayments() {
     if (!qrSrc) return;
     const anchor = document.createElement('a');
     anchor.href = qrSrc;
-    anchor.download = `touristpay-${payment.reference}.png`;
+    anchor.download = `ceylongo-${payment.reference}.png`;
     anchor.click();
   }
 

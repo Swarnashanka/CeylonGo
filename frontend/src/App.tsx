@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';import { Footer } from './components/Footer';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { WhatsAppFab } from './components/WhatsAppFab';
@@ -55,7 +56,7 @@ export default function App() {
       <main className="flex-1">
         {status === 'loading' ? (
           <div className="flex min-h-[60vh] items-center justify-center text-sm text-slate-500">
-            Loading TouristPay…
+            Loading CeylonGo…
           </div>
         ) : (
           <Routes>

@@ -54,6 +54,7 @@ export interface TourSummary {
   reviewCount: number;
   imageUrl?: string;
   featured: boolean;
+  active: boolean;
 }
 
 export interface TourDetail extends TourSummary {
@@ -136,6 +137,8 @@ export interface Currency {
   symbol: string;
   /** LKR value of 1 unit of this currency. */
   rate: number;
+  /** Whether tourists can pick this currency for display. */
+  enabled?: boolean;
 }
 
 export interface SiteConfig {

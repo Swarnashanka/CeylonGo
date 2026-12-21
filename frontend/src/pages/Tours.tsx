@@ -31,9 +31,9 @@ interface SearchParams {
   page: number;
   size: number;
   category?: string;
-  q?: string;
+  search?: string;
   maxPrice?: number;
-  sort: string;
+  maxDuration?: number;
 }
 
 export function Tours() {
@@ -44,22 +44,21 @@ export function Tours() {
 
   const page = Number(params.get('page') ?? 0);
   const category = params.get('category') ?? 'ALL';
-  const q = params.get('q') ?? '';
+  const term = params.get('search') ?? '';
   const duration = params.get('duration') ?? '';
-  const sort = params.get('sort') ?? 'rating,desc';
   const maxPrice = params.get('maxPrice') ?? '';
 
   // Local mirror of the search box so typing is not throttled by the router.
-  const [query, setQuery] = useState(q);
-  useEffect(() => setQuery(q), [q]);
+  const [query, setQuery] = useState(term);
+  useEffect(() => setQuery(term), [term]);
 
   const request = useMemo<SearchParams>(() => {
-    const next: SearchParams = { page, size: 9, sort };
-    if (q) next.q = q;
+    const next: SearchParams = { page, size: 9 };
+    if (term) next.search = term;
     if (category !== 'ALL') next.category = category;
     if (maxPrice) next.maxPrice = Number(maxPrice);
     return next;
-  }, [page, category, q, sort, maxPrice]);
+  }, [page, category, term, maxPrice]);
 
   useEffect(() => {
     let active = true;
@@ -67,9 +66,8 @@ export function Tours() {
     const query2: Record<string, string | number> = {
       page: request.page,
       size: request.size,
-      sort: request.sort,
     };
-    if (request.q) query2.q = request.q;
+    if (request.search) query2.search = request.search;
     if (request.category) query2.category = request.category;
     if (request.maxPrice) query2.maxPrice = request.maxPrice;
 
@@ -100,7 +98,7 @@ export function Tours() {
   }
 
   const activeFilterCount =
-    (category !== 'ALL' ? 1 : 0) + (q ? 1 : 0) + (duration ? 1 : 0) + (maxPrice ? 1 : 0);
+    (category !== 'ALL' ? 1 : 0) + (term ? 1 : 0) + (duration ? 1 : 0) + (maxPrice ? 1 : 0);
 
   // Day-tour / multi-day filters are applied client side on top of the API page.
   const visibleTours = (data?.content ?? []).filter((tour) => {
@@ -148,7 +146,7 @@ export function Tours() {
           <form
             onSubmit={(event) => {
               event.preventDefault();
-              update('q', query.trim());
+              update('search', query.trim());
             }}
           >
             <label className="label" htmlFor="tour-search">
@@ -223,16 +221,9 @@ export function Tours() {
             </select>
           </div>
 
-          <div>
-            <p className="label">Sort by</p>
-            <select value={sort} onChange={(event) => update('sort', event.target.value)} className="input">
-              <option value="rating,desc">Top rated</option>
-              <option value="priceLkr,asc">Price: low to high</option>
-              <option value="priceLkr,desc">Price: high to low</option>
-              <option value="durationDays,asc">Shortest first</option>
-              <option value="title,asc">A → Z</option>
-            </select>
-          </div>
+          <p className="rounded-xl bg-slate-50 p-3 text-xs leading-relaxed text-slate-500">
+            Results are ordered by featured tours first, then guest rating.
+          </p>
 
           {activeFilterCount > 0 && (
             <button type="button" onClick={clearFilters} className="btn-ghost w-full !justify-start !px-2 text-rose-600">

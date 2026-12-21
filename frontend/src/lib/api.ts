@@ -79,7 +79,7 @@ client.interceptors.response.use(
         // refresh failed - fall through to logout below
       }
       setAccessToken(null);
-      window.dispatchEvent(new CustomEvent('touristpay:session-expired'));
+      window.dispatchEvent(new CustomEvent('ceylongo:session-expired'));
     }
 
     return Promise.reject(error);

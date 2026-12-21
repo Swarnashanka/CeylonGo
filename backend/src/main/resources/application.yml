@@ -1,18 +1,18 @@
 spring:
   application:
-    name: touristpay-api
+    name: ceylongo-api
 
   # "local" = embedded H2 database (no install needed). Use "prod" for PostgreSQL.
   profiles:
     active: ${SPRING_PROFILES_ACTIVE:local}
 
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/touristpay}
-    username: ${DB_USERNAME:touristpay}
-    password: ${DB_PASSWORD:touristpay}
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ceylongo}
+    username: ${DB_USERNAME:ceylongo}
+    password: ${DB_PASSWORD:ceylongo}
     hikari:
       maximum-pool-size: 10
-      pool-name: touristpay-pool
+      pool-name: ceylongo-pool
 
   jpa:
     hibernate:
@@ -67,10 +67,10 @@ springdoc:
     path: /v3/api-docs
 
 # ---------------------------------------------------------------------------
-# TouristPay application configuration
+# CeylonGo application configuration
 # Secrets are ONLY read from environment variables (see backend/.env.example)
 # ---------------------------------------------------------------------------
-touristpay:
+ceylongo:
   base-url: ${APP_BASE_URL:http://localhost:5173}
   api-url: ${APP_API_URL:http://localhost:8080}
   cors:
@@ -84,7 +84,7 @@ touristpay:
   admin:
     email: ${ADMIN_EMAIL:}
     password: ${ADMIN_PASSWORD:}
-    full-name: ${ADMIN_NAME:TouristPay Administrator}
+    full-name: ${ADMIN_NAME:CeylonGo Administrator}
   whatsapp:
     number: ${WHATSAPP_NUMBER:+94771234567}
   booking:
@@ -106,7 +106,7 @@ touristpay:
 logging:
   level:
     root: INFO
-    lk.touristpay: INFO
+    lk.ceylongo: INFO
     org.springframework.security: INFO
     org.flywaydb: INFO
   pattern:

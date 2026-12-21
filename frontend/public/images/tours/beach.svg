@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Tropical beach">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#67d6e8"/>
+      <stop offset="55%" stop-color="#2fa6d6"/>
+      <stop offset="100%" stop-color="#0b6fa4"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7e6c4"/>
+      <stop offset="100%" stop-color="#e8cd97"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <circle cx="640" cy="110" r="58" fill="#fff3c4" opacity="0.95"/>
+  <circle cx="640" cy="110" r="92" fill="#fff3c4" opacity="0.25"/>
+  <path d="M0 300 Q200 275 400 300 T800 300 V500 H0 Z" fill="#1a86bd" opacity="0.55"/>
+  <path d="M0 340 Q160 318 340 342 T800 336 V500 H0 Z" fill="#12709f" opacity="0.5"/>
+  <path d="M0 380 Q220 358 460 384 T800 376 V500 H0 Z" fill="url(#sand)"/>
+  <path d="M0 380 Q220 358 460 384 T800 376" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.75"/>
+  <g fill="#0d5f4a">
+    <path d="M140 392 c6 -70 10 -120 6 -160 l16 2 c2 46 -2 96 -8 158 Z"/>
+    <path d="M152 236 c-42 -30 -84 -30 -116 -10 34 -6 72 2 110 26 Z"/>
+    <path d="M154 234 c40 -34 84 -38 118 -22 -36 -2 -76 10 -112 36 Z"/>
+    <path d="M153 232 c-6 -44 12 -78 44 -96 -20 24 -32 56 -34 100 Z"/>
+    <path d="M156 236 c34 -34 76 -44 112 -34 -38 6 -76 22 -106 46 Z"/>
+  </g>
+  <g fill="#0b4d3d" opacity="0.85">
+    <ellipse cx="640" cy="452" rx="120" ry="26"/>
+    <ellipse cx="240" cy="470" rx="150" ry="30"/>
+  </g>
+</svg>

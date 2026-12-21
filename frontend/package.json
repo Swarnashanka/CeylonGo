@@ -1,5 +1,5 @@
 {
-  "name": "touristpay-frontend",
+  "name": "ceylongo-frontend",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -27,5 +27,8 @@
     "tailwindcss": "^3.4.17",
     "typescript": "~5.7.2",
     "vite": "^5.4.11"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true
   }
 }

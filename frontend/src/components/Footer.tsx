@@ -48,8 +48,8 @@ export function Footer() {
             </li>
             <li className="flex items-center gap-2">
               <Mail className="h-4 w-4 shrink-0 text-brand-600" aria-hidden />
-              <a className="hover:text-brand-700" href="mailto:hello@touristpay.lk">
-                hello@touristpay.lk
+              <a className="hover:text-brand-700" href="mailto:hello@ceylongo.lk">
+                hello@ceylongo.lk
               </a>
             </li>
             <li className="flex items-center gap-2">
@@ -69,7 +69,7 @@ export function Footer() {
 
       <div className="border-t border-slate-100">
         <div className="container-page flex flex-col items-center justify-between gap-2 py-5 text-xs text-slate-400 sm:flex-row">
-          <p>© {new Date().getFullYear()} TouristPay. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} CeylonGo. All rights reserved.</p>
           <p>
             Payments processed by PayHere · Card details are never stored on our servers
           </p>

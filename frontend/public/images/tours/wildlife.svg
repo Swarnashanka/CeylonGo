@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Elephant in the wild">
+  <defs>
+    <linearGradient id="savanna" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8e6a1"/>
+      <stop offset="50%" stop-color="#4fae6f"/>
+      <stop offset="100%" stop-color="#1d7a4e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#savanna)"/>
+  <circle cx="640" cy="120" r="54" fill="#fff6d8" opacity="0.9"/>
+  <path d="M0 330 Q180 300 380 326 T800 314 V500 H0 Z" fill="#2f8f57" opacity="0.6"/>
+  <g fill="#175e3b">
+    <path d="M120 356 c4 -60 8 -100 6 -130 h14 c4 40 2 84 -4 130 Z"/>
+    <ellipse cx="133" cy="216" rx="86" ry="42"/>
+    <ellipse cx="86" cy="240" rx="52" ry="30"/>
+    <ellipse cx="180" cy="240" rx="52" ry="30"/>
+  </g>
+  <g fill="#0f4a30">
+    <path d="M600 400 c0 -78 34 -126 96 -126 s96 48 96 126 v60 h-38 v-52 c0 -34 -24 -56 -58 -56 s-58 22 -58 56 v52 h-38 Z"/>
+    <path d="M672 286 c-14 -22 -14 -46 0 -64 6 22 18 38 34 48 -12 6 -24 10 -34 16 Z"/>
+    <ellipse cx="700" cy="330" rx="34" ry="40"/>
+    <path d="M726 356 c18 12 26 32 22 56 -12 -18 -26 -30 -42 -36 Z"/>
+    <path d="M644 470 h34 v30 h-34 Z"/>
+    <path d="M746 470 h34 v30 h-34 Z"/>
+  </g>
+  <g fill="#ffffff" opacity="0.85">
+    <circle cx="686" cy="316" r="5"/>
+  </g>
+  <g stroke="#0f4a30" stroke-width="7" fill="none" stroke-linecap="round">
+    <path d="M440 470 v-70 M440 410 l-26 -30 M440 424 l28 -32"/>
+  </g>
+</svg>

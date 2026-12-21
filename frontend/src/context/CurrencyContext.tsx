@@ -22,7 +22,7 @@ interface CurrencyContextValue {
   loading: boolean;
 }
 
-const STORAGE_KEY = 'touristpay.currency';
+const STORAGE_KEY = 'ceylongo.currency';
 const FALLBACK = 'USD';
 
 const CurrencyContext = createContext<CurrencyContextValue | undefined>(undefined);

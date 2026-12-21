@@ -72,8 +72,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const onExpired = () => setUser(null);
-    window.addEventListener('touristpay:session-expired', onExpired);
-    return () => window.removeEventListener('touristpay:session-expired', onExpired);
+    window.addEventListener('ceylongo:session-expired', onExpired);
+    return () => window.removeEventListener('ceylongo:session-expired', onExpired);
   }, []);
 
   const login = useCallback(async (email: string, password: string): Promise<User> => {

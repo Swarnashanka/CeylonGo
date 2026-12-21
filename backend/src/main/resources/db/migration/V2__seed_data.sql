@@ -1,5 +1,5 @@
 -- ===========================================================================
--- TouristPay - demo/reference data (currencies + sample Sri Lanka tours)
+-- CeylonGo - demo/reference data (currencies + sample Sri Lanka tours)
 -- Safe to run repeatedly: it only inserts when the table is empty.
 -- ===========================================================================
 
